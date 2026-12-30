@@ -18,6 +18,17 @@ macro-paths: ["macros"]
 snapshot-paths: ["snapshots"]
 asset-paths: ["assets"]
 
+target-path: "target"
+
 clean-targets:         # directories to be removed by `dbt clean`
   - "target"
   - "dbt_packages"
+
+
+models:
+  airbnb:
+    # This configures the default materialization strategy for models in this project.
+    # You can override this materialization on a per-model basis using the `config` block.
+    +materialized: view
+    dim:
+      +materialized: table
