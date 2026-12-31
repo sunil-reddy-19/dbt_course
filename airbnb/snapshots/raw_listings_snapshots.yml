@@ -13,9 +13,5 @@ snapshots:
       unique_key: id
       strategy: check
       check_cols: ['IS_SUPERHOST']
-      snapshot_meta_columns_names:
-        dbt_updated_at: updated_at
-        dbt_scd_id: scd_id
-        dbt_valid_from: valid_from
-        dbt_valid_to: valid_to
+      
         
