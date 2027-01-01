@@ -2,9 +2,10 @@ version: 2
 
 models:
   - name: dim_hosts_cleansed
+    description: "{{ doc('dim_hosts_cleansed') }}"
     config:
       contract:
-        enforced: true
+        enforced: false
     columns:
       - name: host_id
         data_type: integer

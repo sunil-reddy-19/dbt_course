@@ -24,13 +24,25 @@ clean-targets:         # directories to be removed by `dbt clean`
   - "target"
   - "dbt_packages"
 
+on-run-start:
+  - "{{ log('starting dbt run', info=True) }}"
+  - "create table if not exists {{ target.schema }}.audit_log(run_id string, run_started_at timestamp, run_ended_at timestamp,model_name string, status string)"
+
+
 
 models:
   airbnb:
-    # This configures the default materialization strategy for models in this project.
-    # You can override this materialization on a per-model basis using the `config` block.
+    +pre-hook:
+      - "insert into {{ target.schema }}.audit_log(run_id,run_started_at,model_name,status) select {{ dbt_utils.generate_surrogate_key(['current_timestamp()', dbt.string_literal(model.name)]) }}, current_timestamp(), '{{ this }}', 'started'"
+
     +materialized: view
     dim:
       +materialized: table
     src:
       +materialized: ephemeral
+
+    +post-hook:
+      - "insert into {{ target.schema }}.audit_log(run_id,run_started_at,run_ended_at,model_name,status) select {{ dbt_utils.generate_surrogate_key(['current_timestamp()', dbt.string_literal(model.name)]) }}, current_timestamp(), current_timestamp(), '{{ this }}', 'completed'"
+
+on-run-end:
+  - "{{ log('dbt run completed', info=True) }}"
