@@ -46,3 +46,6 @@ models:
 
 on-run-end:
   - "{{ log('dbt run completed', info=True) }}"
+
+vars:
+  dbt_user: "sunil reddy"
